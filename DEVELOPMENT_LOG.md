@@ -79,3 +79,15 @@
 - `src/tui/state.rs`: `TuiState`, `Screen` (10 pantallas del flujo completo), `RefSearchPhase` y `ResultsFocus`.
 - `src/tui/screens/{setup,references,progress,results}.rs` y `src/tui/ui.rs`: vistas Ratatui para bienvenida, entrada de directorios (con advertencia sobre rutas relativas en M3U8), resumen de escaneo, configuración de playlists y nivel 1–4, búsqueda/confirmación de referencias, barra de progreso en vivo (`Gauge`), resultados con estadísticas, vista de excluidas/errores, confirmación de sobrescritura y resumen final.
 - `src/app.rs`: flujo completo con análisis en hilo secundario (`std::thread::spawn` + `mpsc`), navegación hacia atrás (`Esc`), aceptación/rechazo individual, reintento con nivel inferior en memoria (`r`) y guardado selectivo.
+
+## Fase 8 --- Pruebas integrales y estabilización
+
+### Lo implementado
+- `tests/integration_e2e_tests.rs`: pruebas integrales de extremo a extremo cubriendo los 5 formatos (MP3, FLAC, WAV, OGG, M4A), nombres Unicode y con espacios, subdirectorios ignorados, archivos corruptos aislados, reclasificación en memoria (Nivel 4 -> Nivel 1), estadísticas, escritura `.m3u8`, directorio vacío, playlist solo con referencia, error de escritura e integridad intacta de archivos originales.
+- `README.md`: guía de compilación, uso, atajos de la TUI, formatos soportados y limitaciones conocidas.
+
+### Validación final
+- `cargo fmt --check`: sin diferencias.
+- `cargo clippy --offline --all-targets`: 0 advertencias.
+- `cargo test --offline`: 25 pruebas aprobadas, 0 fallidas.
+- `cargo build --release --offline`: compilado correctamente.

@@ -1,0 +1,14 @@
+/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/release/build/serde/5997627b24ed6994/out/serde-5997627b24ed6994.d: /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/release/build/serde/400f4123e54be994/out/private.rs
+
+/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/release/build/serde/5997627b24ed6994/out/libserde-5997627b24ed6994.rlib: /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/release/build/serde/400f4123e54be994/out/private.rs
+
+/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/release/build/serde/5997627b24ed6994/out/libserde-5997627b24ed6994.rmeta: /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/release/build/serde/400f4123e54be994/out/private.rs
+
+/home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs:
+/home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs:
+/home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs:
+/home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs:
+/home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs:
+/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/release/build/serde/400f4123e54be994/out/private.rs:
+
+# env-dep:OUT_DIR=/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/release/build/serde/400f4123e54be994/out

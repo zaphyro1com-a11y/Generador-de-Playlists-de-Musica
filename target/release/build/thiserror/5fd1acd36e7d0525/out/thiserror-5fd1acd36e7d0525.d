@@ -1,0 +1,14 @@
+/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/release/build/thiserror/5fd1acd36e7d0525/out/thiserror-5fd1acd36e7d0525.d: /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/lib.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/aserror.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/display.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/var.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/private.rs /home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/release/build/thiserror/dcba12dab5ad11a2/out/private.rs
+
+/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/release/build/thiserror/5fd1acd36e7d0525/out/libthiserror-5fd1acd36e7d0525.rlib: /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/lib.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/aserror.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/display.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/var.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/private.rs /home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/release/build/thiserror/dcba12dab5ad11a2/out/private.rs
+
+/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/release/build/thiserror/5fd1acd36e7d0525/out/libthiserror-5fd1acd36e7d0525.rmeta: /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/lib.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/aserror.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/display.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/var.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/private.rs /home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/release/build/thiserror/dcba12dab5ad11a2/out/private.rs
+
+/home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/lib.rs:
+/home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/aserror.rs:
+/home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/display.rs:
+/home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/var.rs:
+/home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.27/src/private.rs:
+/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/release/build/thiserror/dcba12dab5ad11a2/out/private.rs:
+
+# env-dep:OUT_DIR=/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/release/build/thiserror/dcba12dab5ad11a2/out
