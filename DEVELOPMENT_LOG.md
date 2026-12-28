@@ -58,3 +58,9 @@
 - `src/matching/threshold.rs`: `compare_features` con distancia normalizada ponderada, distancia coseno para Chroma (12D), renormalización de pesos ante `None`, mínimo de características válidas (`InsufficientData`) y conversión a porcentaje `100 * exp(-k * D)`.
 - `src/matching/classifier.rs`: `classify_tracks` puro en memoria, con asignación exclusiva (máx. 1 playlist por canción), desempate determinista por menor `PlaylistId` y ordenación determinista de resultados.
 - `tests/similarity_tests.rs` y `tests/classifier_tests.rs`: pruebas de distancia, renormalización, monotonicidad de niveles 1–4, exclusividad y referencias duplicadas/inválidas.
+
+## Fase 5 --- Paralelismo y control de memoria
+
+### Lo implementado
+- `src/audio/parallel.rs`: `analyze_tracks_parallel` con `rayon` (y `analyze_tracks_sequential` para comparación y subconjuntos), usando `ThreadPoolBuilder` cuando `max_parallel_jobs` está definido, `par_iter().map_with(progress_tx.cloned(), ...)` para reportar `AnalysisProgress` sin contención, aislamiento de errores individuales (`AnalysisStatus::Error`) y reordenamiento determinista por `TrackId`.
+- `tests/parallel_tests.rs`: verificación de equivalencia entre ejecución secuencial y paralela, recepción de eventos de progreso y aislamiento de archivos corruptos.

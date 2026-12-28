@@ -1,6 +1,6 @@
 # PROGRESS.md --- Estado del proyecto
 
-**Avance global aproximado:** 55% (Fase 4 completada)
+**Avance global aproximado:** 66% (Fase 5 completada)
 
 | Fase | Descripción | Estado |
 | :--- | :--- | :--- |
@@ -9,7 +9,7 @@
 | Fase 2 | Decodificación de audio | Completada |
 | Fase 3 | Segmentación y extracción DSP | Completada |
 | Fase 4 | Perfiles, similitud y clasificación | Completada |
-| Fase 5 | Paralelismo y control de memoria | Pendiente |
+| Fase 5 | Paralelismo y control de memoria | Completada |
 | Fase 6 | Estadísticas y M3U8 | Pendiente |
 | Fase 7 | Integración TUI | Pendiente |
 | Fase 8 | Pruebas integrales y estabilización | Pendiente |

@@ -1,11 +1,2 @@
     Blocking waiting for file lock on build directory
-warning: unused dependency `rayon`
-  --> Cargo.toml:12:1
-   |
-12 | rayon = "1.10"
-   | ^^^^^
-   |
-   = note: `cargo::unused_dependencies` is set to `warn` by default
-help: consider removing the dependency on `rayon`
-warning: `generador_de_playlist` (manifest) generated 1 warning
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.11s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.21s
