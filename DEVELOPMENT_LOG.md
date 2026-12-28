@@ -71,3 +71,11 @@
 - `src/playlist/statistics.rs`: `compute_statistics` y `populate_all_statistics` calculando `track_count` (incluyendo referencia), duración total y `missing_duration_count`, BPM medio, desviación estándar poblacional $\sigma_{BPM}$ y similitud promedio excluyendo la referencia.
 - `src/playlist/m3u8_writer.rs`: `write_m3u8`, `build_m3u8_content` y `resolve_output_path` generando `#EXTM3U` en UTF-8 con referencia como primera entrada, solo nombres de archivo, deduplicación por `TrackId`, exclusión de rechazadas y protección contra sobrescritura silenciosa (`PlaylistError::FileAlreadyExists`).
 - `tests/m3u8_tests.rs`: pruebas de cálculo estadístico, formato M3U8, Unicode, protección contra sobrescritura e integridad de archivos originales.
+
+## Fase 7 --- Integración TUI
+
+### Lo implementado
+- `src/tui/events.rs`: `poll_input` y `AppInput` para desacoplar Crossterm de la máquina de estados.
+- `src/tui/state.rs`: `TuiState`, `Screen` (10 pantallas del flujo completo), `RefSearchPhase` y `ResultsFocus`.
+- `src/tui/screens/{setup,references,progress,results}.rs` y `src/tui/ui.rs`: vistas Ratatui para bienvenida, entrada de directorios (con advertencia sobre rutas relativas en M3U8), resumen de escaneo, configuración de playlists y nivel 1–4, búsqueda/confirmación de referencias, barra de progreso en vivo (`Gauge`), resultados con estadísticas, vista de excluidas/errores, confirmación de sobrescritura y resumen final.
+- `src/app.rs`: flujo completo con análisis en hilo secundario (`std::thread::spawn` + `mpsc`), navegación hacia atrás (`Esc`), aceptación/rechazo individual, reintento con nivel inferior en memoria (`r`) y guardado selectivo.

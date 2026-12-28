@@ -1,6 +1,6 @@
 # PROGRESS.md --- Estado del proyecto
 
-**Avance global aproximado:** 77% (Fase 6 completada)
+**Avance global aproximado:** 88% (Fase 7 completada)
 
 | Fase | Descripción | Estado |
 | :--- | :--- | :--- |
@@ -11,5 +11,5 @@
 | Fase 4 | Perfiles, similitud y clasificación | Completada |
 | Fase 5 | Paralelismo y control de memoria | Completada |
 | Fase 6 | Estadísticas y M3U8 | Completada |
-| Fase 7 | Integración TUI | Pendiente |
+| Fase 7 | Integración TUI | Completada |
 | Fase 8 | Pruebas integrales y estabilización | Pendiente |

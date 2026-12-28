@@ -1,16 +1,12 @@
 # NEXT_STEPS.md --- Próximos pasos
 
-## Siguiente fase: Fase 7 --- Integración TUI
+## Siguiente fase: Fase 8 --- Pruebas integrales y estabilización
 
-1. Diseñar e implementar `src/tui/state.rs` con las pantallas del flujo completo de `PLAN.md` (Sección 12):
-   - Bienvenida / explicación del programa.
-   - Selección de directorio musical y escaneo de primer nivel (resumen de archivos encontrados).
-   - Selección de directorio de salida (con advertencia sobre rutas relativas en M3U8 si difiere del directorio musical).
-   - Configuración de cantidad de playlists (`1 <= N <= canciones válidas`) y nivel de similitud (1–4, explicando que mayor nivel reduce canciones aceptadas).
-   - Búsqueda, selección y confirmación de una referencia única por playlist (con manejo de coincidencias exactas, múltiples/parciales y cancelación).
-   - Progreso en tiempo real del análisis paralelo en hilo secundario (manteniendo la TUI responsiva).
-   - Resultados por playlist, canciones sin asignar y estadísticas completas.
-   - Confirmación individual (aceptar/rechazar cada playlist), reintento con nivel inferior en memoria sin re-decodificar audio, manejo de archivo existente (sobrescribir / renombrar) y resumen final.
-2. Implementar las vistas en `src/tui/screens/` (`setup.rs`, `references.rs`, `progress.rs`, `results.rs`), eventos en `src/tui/events.rs`, renderizado en `src/tui/ui.rs` y máquina de estados en `src/app.rs`.
-3. Ejecutar `cargo check`, `cargo test`, `cargo clippy` y `cargo fmt --check`.
-4. Actualizar `ARCHITECTURE.md`, `DEVELOPMENT_LOG.md`, `PROGRESS.md` y `NEXT_STEPS.md`.
+1. Crear pruebas de integración de extremo a extremo en `tests/integration_e2e_tests.rs` cubriendo:
+   - Carpeta mixta con los 5 formatos (MP3, FLAC, WAV, OGG, M4A), nombres Unicode y espacios, más un archivo corrupto y subdirectorios ignorados.
+   - Flujo completo: escaneo -> análisis paralelo -> perfiles -> clasificación nivel 4 -> reducción a nivel 1 y reclasificación en memoria -> estadísticas -> escritura M3U8 -> verificación de archivos originales intactos.
+   - Casos límite: directorio vacío, playlists sin canciones adicionales, errores de escritura / archivo existente.
+2. Medir rendimiento básico (tiempo de análisis en modo release) y documentar resultados y hardware en `DEVELOPMENT_LOG.md`.
+3. Redactar `README.md` con guía de instalación, uso, formatos soportados y limitaciones conocidas.
+4. Ejecutar `cargo fmt --check`, `cargo clippy --all-targets`, `cargo test` y `cargo build --release`.
+5. Actualizar `ARCHITECTURE.md`, `DEVELOPMENT_LOG.md`, `PROGRESS.md` y `NEXT_STEPS.md` marcando el proyecto al 100%.

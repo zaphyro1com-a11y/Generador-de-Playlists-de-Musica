@@ -15,8 +15,8 @@ Aplicación de terminal (TUI) escrita exclusivamente en Rust que analiza archivo
 - **`src/audio/feature_extractor.rs`**: Orquesta `for_each_segment` + `SegmentAnalyzer` + `aggregate_segments` mediante `extract_track_features` manteniendo la memoria acotada a un segmento.
 - **`src/matching/`**: Construcción de perfiles únicos de referencia (`build_profiles`), distancia normalizada ponderada (`compare_features` con exclusión de `None`, renormalización de pesos y distancia coseno para Chroma 12D), similitud porcentual (`S = 100 * exp(-k * D)`), umbrales monotónicos 1–4 (`max_distance_for_level`) y clasificación exclusiva determinista en memoria (`classify_tracks`).
 - **`src/playlist/`**: Estadísticas por playlist (`compute_statistics`, `populate_all_statistics` con conteo, duración total y faltantes, BPM medio, desviación estándar poblacional $\sigma_{BPM}$ y similitud promedio excluyendo la referencia) y escritura `.m3u8` UTF-8 (`write_m3u8`, solo nombres de archivo, referencia primera, sin duplicados ni sobrescritura silenciosa).
-- **`src/tui/`**: Interfaz de terminal con `ratatui` y `crossterm`, con restauración segura de terminal mediante `panic::set_hook` y limpieza explícita al salir.
-- **`src/app.rs`**: Máquina de estados que coordina las pantallas TUI y las capas de negocio.
+- **`src/tui/`**: Interfaz completa en `ratatui` y `crossterm` (`terminal.rs` con restauración ante pánico/salida, `events.rs` con `AppInput`, `state.rs` con `Screen`/`TuiState`, `screens/{setup,references,progress,results}.rs` y `ui.rs`).
+- **`src/app.rs`**: Máquina de estados que coordina el flujo completo, lanza el análisis paralelo en hilo secundario sin bloquear la TUI, permite reclasificación en memoria y gestiona confirmación/sobrescritura de `.m3u8`.
 
 ## 3. Dependencias obligatorias
 
