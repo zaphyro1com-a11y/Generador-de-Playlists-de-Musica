@@ -1,13 +1,13 @@
 # PROGRESS.md --- Estado del proyecto
 
-**Avance global aproximado:** 33% (Fase 2 completada)
+**Avance global aproximado:** 44% (Fase 3 completada)
 
 | Fase | Descripción | Estado |
 | :--- | :--- | :--- |
 | Fase 0 | Preparación del proyecto | Completada |
 | Fase 1 | Exploración de archivos | Completada |
 | Fase 2 | Decodificación de audio | Completada |
-| Fase 3 | Segmentación y extracción DSP | Pendiente |
+| Fase 3 | Segmentación y extracción DSP | Completada |
 | Fase 4 | Perfiles, similitud y clasificación | Pendiente |
 | Fase 5 | Paralelismo y control de memoria | Pendiente |
 | Fase 6 | Estadísticas y M3U8 | Pendiente |

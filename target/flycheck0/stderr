@@ -1,4 +1,3 @@
-    Blocking waiting for file lock on package cache
     Checking generador_de_playlist v0.1.0 (/home/lio/Documentos/Software/Rust/GeneradorDePlaylist)
 warning: unused dependency `rayon`
   --> Cargo.toml:12:1
@@ -8,12 +7,5 @@ warning: unused dependency `rayon`
    |
    = note: `cargo::unused_dependencies` is set to `warn` by default
 help: consider removing the dependency on `rayon`
-warning: unused dependency `rustfft`
-  --> Cargo.toml:13:1
-   |
-13 | rustfft = "6.2"
-   | ^^^^^^^
-   |
-help: consider removing the dependency on `rustfft`
-warning: `generador_de_playlist` (manifest) generated 2 warnings
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.36s
+warning: `generador_de_playlist` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.18s

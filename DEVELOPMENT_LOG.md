@@ -36,3 +36,16 @@
 
 ### Problemas resueltos
 - **M4A/AAC sin `channels` al hacer probe:** En contenedores ISOMP4/AAC, `codec_params.channels` puede ser `None` antes de decodificar el primer paquete. Se modeló `AudioMetadata::channels` como `Option<u16>` y se rellena dinámicamente al decodificar el primer frame válido.
+
+## Fase 3 --- Segmentación y extracción DSP
+
+### Lo implementado
+- `src/analysis/spectral.rs`: `SegmentAnalyzer` con plan FFT reutilizable (`rustfft`), ventana Hann precalculada, RMS, ZCR, Spectral Centroid (Hz), Spectral Rolloff (Hz al 85% de energía) y Spectral Contrast (6 bandas octavadas en dB). Los segmentos silenciosos (`RMS < 1e-5`) dejan las métricas espectrales y BPM como `None`.
+- `src/analysis/chroma.rs`: `compute_chroma` proyectando bins en `[65 Hz, 2100 Hz]` sobre 12 clases de altura (referencia A4 = 440 Hz) con ponderación gaussiana y normalización L2.
+- `src/analysis/bpm.rs`: `estimate_bpm` mediante envolvente de energía (~20 ms ventana, ~10 ms salto), detección de transitorios, autocorrelación normalizada y desambiguación de medio/doble tiempo.
+- `src/analysis/aggregation.rs`: `aggregate_segments` usando mediana entre segmentos y desviación estándar poblacional para `bpm_std`.
+- `src/audio/feature_extractor.rs`: `extract_track_features` integrando lectura por segmentos y análisis DSP.
+- `tests/feature_tests.rs`: pruebas de tono puro 440 Hz, silencio, tren de pulsos a 120 BPM, determinismo y canciones muy cortas.
+
+### Problemas resueltos
+- **Falsos positivos de BPM en tonos continuos:** Un tono senoidal puro generaba pequeñas oscilaciones periódicas en ventanas RMS de 20 ms que normalizaban por encima del umbral de autocorrelación. Se añadió verificación de variación relativa de transitorios (`onset_rms / mean_energy >= 0.02`) para devolver `None` cuando no existen pulsos rítmicos reales.
