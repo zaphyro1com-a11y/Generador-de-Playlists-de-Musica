@@ -1,0 +1,9 @@
+/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/debug/build/unicode-segmentation/3cec7964234aab1b/out/unicode_segmentation-3cec7964234aab1b.d: /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-segmentation-1.14.0/src/lib.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-segmentation-1.14.0/src/grapheme.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-segmentation-1.14.0/src/sentence.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-segmentation-1.14.0/src/word.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-segmentation-1.14.0/src/tables.rs
+
+/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/debug/build/unicode-segmentation/3cec7964234aab1b/out/libunicode_segmentation-3cec7964234aab1b.rmeta: /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-segmentation-1.14.0/src/lib.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-segmentation-1.14.0/src/grapheme.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-segmentation-1.14.0/src/sentence.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-segmentation-1.14.0/src/word.rs /home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-segmentation-1.14.0/src/tables.rs
+
+/home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-segmentation-1.14.0/src/lib.rs:
+/home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-segmentation-1.14.0/src/grapheme.rs:
+/home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-segmentation-1.14.0/src/sentence.rs:
+/home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-segmentation-1.14.0/src/word.rs:
+/home/lio/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-segmentation-1.14.0/src/tables.rs:

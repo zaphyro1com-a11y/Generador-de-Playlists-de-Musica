@@ -1,0 +1,27 @@
+# ARCHITECTURE.md --- Arquitectura del Generador Inteligente de Playlists
+
+## 1. Visión general
+
+Aplicación de terminal (TUI) escrita exclusivamente en Rust que analiza archivos de audio del primer nivel de un directorio mediante DSP y genera playlists `.m3u8` sin modificar los archivos originales.
+
+## 2. Capas y responsabilidades
+
+- **`src/domain/`**: Entidades y reglas puras del dominio (`Track`, `TrackId`, `AudioFormat`, `AnalysisStatus`, `AudioFeatures`, `Playlist`, `PlaylistId`, `PlaylistStats`, `ConfirmationState`, `SimilarityLevel`, `TrackMatch`, `RejectionReason`). Sin dependencias de TUI ni de I/O.
+- **`src/config/`**: Parámetros configurables (`AppSettings`, `AnalysisSettings`, `MatchingSettings`, `FeatureWeights`), carga desde TOML y validación de invariantes (tamaño FFT potencia de dos, monotonicidad de umbrales 1..4).
+- **`src/error.rs`**: Jerarquía de errores tipados (`AppError`, `ConfigError`, `ScannerError`, `AudioError`, `MatchingError`, `PlaylistError`) mediante `thiserror`.
+- **`src/scanner/`**: *(Fase 1)* Exploración no recursiva de directorios, filtrado de extensiones y búsqueda de canciones de referencia.
+- **`src/audio/`**: *(Fase 2 y 5)* Decodificación progresiva por segmentos con `symphonia` (MP3, FLAC, WAV, OGG/Vorbis, M4A/AAC) y paralelismo controlado con `rayon`.
+- **`src/analysis/`**: *(Fase 3)* Análisis espectral con `rustfft` (ventana Hann, centroide, rolloff, ZCR, chroma de 12 dimensiones, contraste espectral, estimación de BPM) y agregación entre segmentos.
+- **`src/matching/`**: *(Fase 4)* Construcción de perfiles de referencia, distancia ponderada normalizada, similitud porcentual, umbrales 1–4 y asignación exclusiva determinista.
+- **`src/playlist/`**: *(Fase 6)* Cálculo de estadísticas por playlist y escritura `.m3u8` UTF-8 con solo nombres de archivo y protección contra sobrescritura.
+- **`src/tui/`**: Interfaz de terminal con `ratatui` y `crossterm`, con restauración segura de terminal mediante `panic::set_hook` y limpieza explícita al salir.
+- **`src/app.rs`**: Máquina de estados que coordina las pantallas TUI y las capas de negocio.
+
+## 3. Dependencias obligatorias
+
+- `symphonia` (`mp3`, `flac`, `wav`, `ogg`, `vorbis`, `isomp4`, `aac`)
+- `rustfft`
+- `rayon`
+- `ratatui`
+- `crossterm`
+- Auxiliares: `serde`, `toml`, `thiserror`, `anyhow`, `clap`; pruebas: `tempfile`, `approx`.

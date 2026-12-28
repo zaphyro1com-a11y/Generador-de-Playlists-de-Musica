@@ -1,0 +1,25 @@
+    Checking generador_de_playlist v0.1.0 (/home/lio/Documentos/Software/Rust/GeneradorDePlaylist)
+warning: unused dependency `rayon`
+  --> Cargo.toml:12:1
+   |
+12 | rayon = "1.10"
+   | ^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `rayon`
+warning: unused dependency `rustfft`
+  --> Cargo.toml:13:1
+   |
+13 | rustfft = "6.2"
+   | ^^^^^^^
+   |
+help: consider removing the dependency on `rustfft`
+warning: unused dependency `symphonia`
+  --> Cargo.toml:15:1
+   |
+15 | symphonia = { version = "0.5", features = ["mp3", "flac", "wav", "ogg", "vorbis", "isomp4", "aac"] }
+   | ^^^^^^^^^
+   |
+help: consider removing the dependency on `symphonia`
+warning: `generador_de_playlist` (manifest) generated 3 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.09s

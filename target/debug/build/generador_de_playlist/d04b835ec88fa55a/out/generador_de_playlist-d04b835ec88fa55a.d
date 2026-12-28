@@ -1,0 +1,25 @@
+/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/debug/build/generador_de_playlist/d04b835ec88fa55a/out/generador_de_playlist-d04b835ec88fa55a.d: src/lib.rs src/analysis/mod.rs src/app.rs src/audio/mod.rs src/config/mod.rs src/config/settings.rs src/domain/mod.rs src/domain/features.rs src/domain/playlist.rs src/domain/similarity.rs src/domain/track.rs src/error.rs src/matching/mod.rs src/playlist/mod.rs src/scanner/mod.rs src/tui/mod.rs src/tui/events.rs src/tui/terminal.rs src/tui/ui.rs
+
+/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/debug/build/generador_de_playlist/d04b835ec88fa55a/out/libgenerador_de_playlist-d04b835ec88fa55a.rlib: src/lib.rs src/analysis/mod.rs src/app.rs src/audio/mod.rs src/config/mod.rs src/config/settings.rs src/domain/mod.rs src/domain/features.rs src/domain/playlist.rs src/domain/similarity.rs src/domain/track.rs src/error.rs src/matching/mod.rs src/playlist/mod.rs src/scanner/mod.rs src/tui/mod.rs src/tui/events.rs src/tui/terminal.rs src/tui/ui.rs
+
+/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/debug/build/generador_de_playlist/d04b835ec88fa55a/out/libgenerador_de_playlist-d04b835ec88fa55a.rmeta: src/lib.rs src/analysis/mod.rs src/app.rs src/audio/mod.rs src/config/mod.rs src/config/settings.rs src/domain/mod.rs src/domain/features.rs src/domain/playlist.rs src/domain/similarity.rs src/domain/track.rs src/error.rs src/matching/mod.rs src/playlist/mod.rs src/scanner/mod.rs src/tui/mod.rs src/tui/events.rs src/tui/terminal.rs src/tui/ui.rs
+
+src/lib.rs:
+src/analysis/mod.rs:
+src/app.rs:
+src/audio/mod.rs:
+src/config/mod.rs:
+src/config/settings.rs:
+src/domain/mod.rs:
+src/domain/features.rs:
+src/domain/playlist.rs:
+src/domain/similarity.rs:
+src/domain/track.rs:
+src/error.rs:
+src/matching/mod.rs:
+src/playlist/mod.rs:
+src/scanner/mod.rs:
+src/tui/mod.rs:
+src/tui/events.rs:
+src/tui/terminal.rs:
+src/tui/ui.rs:
