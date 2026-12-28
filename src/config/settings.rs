@@ -100,6 +100,8 @@ pub struct MatchingSettings {
     pub level_max_distances: [f64; 4],
     /// Pesos por característica.
     pub weights: FeatureWeights,
+    /// Escalas de normalización R_i por característica.
+    pub scales: FeatureScales,
 }
 
 impl Default for MatchingSettings {
@@ -109,6 +111,32 @@ impl Default for MatchingSettings {
             min_valid_features: 3,
             level_max_distances: [1.20, 0.90, 0.65, 0.45],
             weights: FeatureWeights::default(),
+            scales: FeatureScales::default(),
+        }
+    }
+}
+
+/// Escalas de normalización centralizadas (R_i) para cada característica.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FeatureScales {
+    pub bpm: f64,
+    pub rms_energy: f64,
+    pub spectral_centroid: f64,
+    pub spectral_rolloff: f64,
+    pub zero_crossing_rate: f64,
+    pub spectral_contrast: f64,
+}
+
+impl Default for FeatureScales {
+    fn default() -> Self {
+        Self {
+            bpm: 40.0,
+            rms_energy: 0.25,
+            spectral_centroid: 2000.0,
+            spectral_rolloff: 4000.0,
+            zero_crossing_rate: 0.15,
+            spectral_contrast: 15.0,
         }
     }
 }

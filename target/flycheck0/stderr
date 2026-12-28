@@ -1,4 +1,4 @@
-    Checking generador_de_playlist v0.1.0 (/home/lio/Documentos/Software/Rust/GeneradorDePlaylist)
+    Blocking waiting for file lock on build directory
 warning: unused dependency `rayon`
   --> Cargo.toml:12:1
    |
@@ -8,4 +8,4 @@ warning: unused dependency `rayon`
    = note: `cargo::unused_dependencies` is set to `warn` by default
 help: consider removing the dependency on `rayon`
 warning: `generador_de_playlist` (manifest) generated 1 warning
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.18s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.11s

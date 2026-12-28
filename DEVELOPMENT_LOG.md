@@ -49,3 +49,12 @@
 
 ### Problemas resueltos
 - **Falsos positivos de BPM en tonos continuos:** Un tono senoidal puro generaba pequeñas oscilaciones periódicas en ventanas RMS de 20 ms que normalizaban por encima del umbral de autocorrelación. Se añadió verificación de variación relativa de transitorios (`onset_rms / mean_energy >= 0.02`) para devolver `None` cuando no existen pulsos rítmicos reales.
+
+## Fase 4 --- Perfiles, similitud y clasificación
+
+### Lo implementado
+- `src/config/settings.rs`: se añadió `FeatureScales` junto a `FeatureWeights` y `level_max_distances` para centralizar pesos, escalas y umbrales.
+- `src/matching/reference_profile.rs`: `build_profiles` validando referencias únicas, existentes y procesadas.
+- `src/matching/threshold.rs`: `compare_features` con distancia normalizada ponderada, distancia coseno para Chroma (12D), renormalización de pesos ante `None`, mínimo de características válidas (`InsufficientData`) y conversión a porcentaje `100 * exp(-k * D)`.
+- `src/matching/classifier.rs`: `classify_tracks` puro en memoria, con asignación exclusiva (máx. 1 playlist por canción), desempate determinista por menor `PlaylistId` y ordenación determinista de resultados.
+- `tests/similarity_tests.rs` y `tests/classifier_tests.rs`: pruebas de distancia, renormalización, monotonicidad de niveles 1–4, exclusividad y referencias duplicadas/inválidas.
