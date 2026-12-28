@@ -1,13 +1,16 @@
 # NEXT_STEPS.md --- Próximos pasos
 
-## Siguiente fase: Fase 2 --- Decodificación de audio
+## Siguiente fase: Fase 3 --- Segmentación y extracción DSP
 
-1. Implementar `src/audio/decoder.rs` usando `symphonia`:
-   - Abrir archivos en modo solo lectura (`std::fs::File`), detectar contenedor y códec con `symphonia::default::get_probe()`.
-   - Seleccionar la pista de audio por defecto y extraer `sample_rate`, `channels` y `duration_seconds` cuando esté disponible.
-   - Decodificar paquetes PCM a `f32` mono (mezclando canales) por bloques sin cargar canciones largas completas en memoria.
-   - Manejar errores de archivos corruptos o formatos no soportados devolviendo `AudioError` controlado.
-2. Implementar lectura por segmentos / avance secuencial seguro en `src/audio/segmenter.rs` (evaluando si el contenedor soporta `seek` o si requiere descarte secuencial de paquetes).
-3. Crear pruebas en `tests/decoder_tests.rs` cubriendo los cinco formatos requeridos (MP3, FLAC, WAV, OGG, M4A/AAC) y archivos corruptos/vacíos.
-4. Ejecutar `cargo check`, `cargo test`, `cargo clippy` y `cargo fmt --check`.
-5. Actualizar `ARCHITECTURE.md`, `DEVELOPMENT_LOG.md`, `PROGRESS.md` y `NEXT_STEPS.md`.
+1. Implementar `src/analysis/spectral.rs` usando `rustfft`:
+   - Ventana Hann precalculada y reutilización de planes FFT (`FftPlanner`).
+   - Cálculo de RMS Energy, Zero Crossing Rate (ZCR), Spectral Centroid, Spectral Rolloff y Spectral Contrast por bandas.
+2. Implementar `src/analysis/chroma.rs`:
+   - Proyección espectral a 12 clases de altura (C..B) con frecuencia de referencia documentada (A4 = 440 Hz) y normalización L2/L1.
+3. Implementar `src/analysis/bpm.rs`:
+   - Envolvente de energía / detección de transitorios y autocorrelación con corrección básica de medio/doble tiempo y marcado como `None` si la estimación no es fiable.
+4. Implementar `src/analysis/aggregation.rs` y `src/audio/feature_extractor.rs`:
+   - Agregar características entre segmentos (mediana/media y dispersión de BPM) devolviendo `AudioFeatures` con `None` para silencios o métricas inválidas.
+5. Crear pruebas numéricas y de referencia en `tests/feature_tests.rs` usando `approx`.
+6. Ejecutar `cargo check`, `cargo test`, `cargo clippy` y `cargo fmt --check`.
+7. Actualizar `ARCHITECTURE.md`, `DEVELOPMENT_LOG.md`, `PROGRESS.md` y `NEXT_STEPS.md`.

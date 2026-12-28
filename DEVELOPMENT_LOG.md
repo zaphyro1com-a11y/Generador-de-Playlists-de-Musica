@@ -26,3 +26,13 @@
 
 ### Decisiones técnicas
 - Incluso cuando una búsqueda parcial produce un único resultado, `search_reference` devuelve `ReferenceSearchResult::Multiple` para garantizar confirmación explícita del usuario y reservar `Exact` únicamente a coincidencias exactas de nombre completo.
+
+## Fase 2 --- Decodificación de audio
+
+### Lo implementado
+- `src/audio/decoder.rs`: `AudioStreamDecoder` sobre `symphonia`, con soporte para MP3, FLAC, WAV, OGG/Vorbis y M4A/AAC, conversión a muestras mono `f32` reutilizando `SampleBuffer<f32>`, posicionamiento mediante `try_seek_to_sample` y manejo controlado de errores de apertura, formato y paquetes corruptos.
+- `src/audio/segmenter.rs`: `plan_segments` (distribución adaptativa para canciones largas, cortas y duración desconocida) y `for_each_segment` (lectura de un segmento a la vez con respaldo secuencial cuando el contenedor no soporta saltos).
+- `tests/decoder_tests.rs`: pruebas reales de decodificación para los 5 formatos (generados con `ffmpeg` desde WAV sintético), manejo de archivos vacíos/corruptos/inexistentes y segmentación acotada.
+
+### Problemas resueltos
+- **M4A/AAC sin `channels` al hacer probe:** En contenedores ISOMP4/AAC, `codec_params.channels` puede ser `None` antes de decodificar el primer paquete. Se modeló `AudioMetadata::channels` como `Option<u16>` y se rellena dinámicamente al decodificar el primer frame válido.
