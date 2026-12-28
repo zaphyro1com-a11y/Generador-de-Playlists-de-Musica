@@ -64,3 +64,10 @@
 ### Lo implementado
 - `src/audio/parallel.rs`: `analyze_tracks_parallel` con `rayon` (y `analyze_tracks_sequential` para comparación y subconjuntos), usando `ThreadPoolBuilder` cuando `max_parallel_jobs` está definido, `par_iter().map_with(progress_tx.cloned(), ...)` para reportar `AnalysisProgress` sin contención, aislamiento de errores individuales (`AnalysisStatus::Error`) y reordenamiento determinista por `TrackId`.
 - `tests/parallel_tests.rs`: verificación de equivalencia entre ejecución secuencial y paralela, recepción de eventos de progreso y aislamiento de archivos corruptos.
+
+## Fase 6 --- Estadísticas y M3U8
+
+### Lo implementado
+- `src/playlist/statistics.rs`: `compute_statistics` y `populate_all_statistics` calculando `track_count` (incluyendo referencia), duración total y `missing_duration_count`, BPM medio, desviación estándar poblacional $\sigma_{BPM}$ y similitud promedio excluyendo la referencia.
+- `src/playlist/m3u8_writer.rs`: `write_m3u8`, `build_m3u8_content` y `resolve_output_path` generando `#EXTM3U` en UTF-8 con referencia como primera entrada, solo nombres de archivo, deduplicación por `TrackId`, exclusión de rechazadas y protección contra sobrescritura silenciosa (`PlaylistError::FileAlreadyExists`).
+- `tests/m3u8_tests.rs`: pruebas de cálculo estadístico, formato M3U8, Unicode, protección contra sobrescritura e integridad de archivos originales.
