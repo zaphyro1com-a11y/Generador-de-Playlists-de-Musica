@@ -15,3 +15,14 @@
 - Las características ausentes en `AudioFeatures` se modelan con `Option<T>` para no confundir ausencia de datos con `0.0`.
 - `AppSettings::validate()` exige desde el inicio que `fft_size` sea potencia de dos y que los umbrales de distancia para los niveles 1..4 sean positivos y monotónicamente decrecientes.
 - Se habilitó `clap` en `main.rs` para `--help`, `--version` y `--config <ARCHIVO>`.
+
+## Fase 1 --- Exploración de archivos
+
+### Lo implementado
+- `src/scanner/directory_scanner.rs` y `src/scanner/mod.rs`:
+  - `scan_directory(dir: &Path) -> Result<ScanResult, ScannerError>`: valida existencia/legibilidad, lee únicamente entradas directas de primer nivel, ignora subdirectorios y extensiones no admitidas, deduplica rutas mediante `canonicalize` + `HashSet`, ordena determinísticamente por `file_name` (minúsculas con desempate exacto) y asigna `TrackId` estables.
+  - `search_reference(tracks, query, excluded_ids) -> ReferenceSearchResult`: distingue coincidencia exacta (`Exact`), coincidencias parciales o múltiples (`Multiple`, evitando autoselección silenciosa) y ausencia (`None`), excluyendo referencias ya elegidas.
+- `tests/scanner_tests.rs`: pruebas de integración para validación de rutas, exclusión de subdirectorios, filtrado insensible a mayúsculas, nombres Unicode/espacios y búsqueda de referencias.
+
+### Decisiones técnicas
+- Incluso cuando una búsqueda parcial produce un único resultado, `search_reference` devuelve `ReferenceSearchResult::Multiple` para garantizar confirmación explícita del usuario y reservar `Exact` únicamente a coincidencias exactas de nombre completo.

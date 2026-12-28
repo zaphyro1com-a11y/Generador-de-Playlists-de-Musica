@@ -1,1 +1,5 @@
-//! Módulo de exploración de directorios y búsqueda de referencias (Fase 1).
+//! Módulo de exploración de directorios y búsqueda de referencias.
+
+pub mod directory_scanner;
+
+pub use directory_scanner::{ReferenceSearchResult, ScanResult, scan_directory, search_reference};

@@ -1,6 +1,6 @@
-/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/debug/build/generador_de_playlist/b7633d9c25b20ad9/out/generador_de_playlist-b7633d9c25b20ad9.d: src/lib.rs src/analysis/mod.rs src/app.rs src/audio/mod.rs src/config/mod.rs src/config/settings.rs src/domain/mod.rs src/domain/features.rs src/domain/playlist.rs src/domain/similarity.rs src/domain/track.rs src/error.rs src/matching/mod.rs src/playlist/mod.rs src/scanner/mod.rs src/tui/mod.rs src/tui/events.rs src/tui/terminal.rs src/tui/ui.rs Cargo.toml
+/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/debug/build/generador_de_playlist/b7633d9c25b20ad9/out/generador_de_playlist-b7633d9c25b20ad9.d: src/lib.rs src/analysis/mod.rs src/app.rs src/audio/mod.rs src/config/mod.rs src/config/settings.rs src/domain/mod.rs src/domain/features.rs src/domain/playlist.rs src/domain/similarity.rs src/domain/track.rs src/error.rs src/matching/mod.rs src/playlist/mod.rs src/scanner/mod.rs src/scanner/directory_scanner.rs src/tui/mod.rs src/tui/events.rs src/tui/terminal.rs src/tui/ui.rs Cargo.toml
 
-/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/debug/build/generador_de_playlist/b7633d9c25b20ad9/out/libgenerador_de_playlist-b7633d9c25b20ad9.rmeta: src/lib.rs src/analysis/mod.rs src/app.rs src/audio/mod.rs src/config/mod.rs src/config/settings.rs src/domain/mod.rs src/domain/features.rs src/domain/playlist.rs src/domain/similarity.rs src/domain/track.rs src/error.rs src/matching/mod.rs src/playlist/mod.rs src/scanner/mod.rs src/tui/mod.rs src/tui/events.rs src/tui/terminal.rs src/tui/ui.rs Cargo.toml
+/home/lio/Documentos/Software/Rust/GeneradorDePlaylist/target/debug/build/generador_de_playlist/b7633d9c25b20ad9/out/libgenerador_de_playlist-b7633d9c25b20ad9.rmeta: src/lib.rs src/analysis/mod.rs src/app.rs src/audio/mod.rs src/config/mod.rs src/config/settings.rs src/domain/mod.rs src/domain/features.rs src/domain/playlist.rs src/domain/similarity.rs src/domain/track.rs src/error.rs src/matching/mod.rs src/playlist/mod.rs src/scanner/mod.rs src/scanner/directory_scanner.rs src/tui/mod.rs src/tui/events.rs src/tui/terminal.rs src/tui/ui.rs Cargo.toml
 
 src/lib.rs:
 src/analysis/mod.rs:
@@ -17,6 +17,7 @@ src/error.rs:
 src/matching/mod.rs:
 src/playlist/mod.rs:
 src/scanner/mod.rs:
+src/scanner/directory_scanner.rs:
 src/tui/mod.rs:
 src/tui/events.rs:
 src/tui/terminal.rs:
